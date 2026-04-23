@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Penilaian Ujian Sekolah</title>
+    
+</head>
+<body>
+
+    <script>
+        //LATIHAN 1
+        let teori = parseFloat(prompt("Masukkan nilai Ujian teori (0-100) :"));
+        let praktik = parseFloat(prompt("Masukkan nilai Ujian praktik (0-100) :"));
+        let nilaiAkhir = (teori * 0.4) + (praktik * 0.6);
+        let status = "";
+
+        if (nilaiAkhir < 60) {
+            status = "Tidak Lulus (Nilai teroi tidak memenuhi syarat)";
+        } else if (praktik < 60) {
+            status = "Tidak Lulus (Nilai praktik tidak memenuhi syarat)";
+        } else if (nilaiAkhir >= 85) {
+            status = "Lulus dengan Pujian";
+        } else if (praktik >= 85) {
+            status = "Lulus dengan Baik";
+        } else if (nilaiAkhir >= 75) {
+            status = "Lulus";
+        } else if (praktik >= 75) {
+            status = "Lulus";
+        } else {
+            status = "Tidak Lulus";
+        }
+
+        console.log(`Nilai Akhir : ${nilaiAkhir}. Status : ${status}`);
+
+        //LATIHAN 2
+                let kendaraan = prompt("Jenis kendaraan (mobil/motor) :");
+        let durasi = parseInt(prompt("Durasi parkir (dalam jam, bisa di desimal) :"));
+        let member = confirm("Member ? Ok = ya, Cancel = tidak)");
+        let kartuHilang = confirm("Apakah kartu hilang? (Ok = ya, Cancel = tidak)");
+
+        let durasiBulat = Math.ceil(durasi);
+        let tarifAwal, tarifPerJam, tarifMax;
+
+        if (kendaraan === "motor") {
+            tarifAwal = 2000;
+            tarifPerJam = 1000;
+            tarifMax = 10000;
+        } else if (kendaraan === "mobil") {
+            tarifAwal = 5000;
+            tarifPerJam = 3000;
+            tarifMax = 25000;
+        } else {
+            alert("Jenis kendaraan tidak valid.");
+            console.log("Jenis kendaraan tidak valid.");
+        }
+
+        if (kartuHilang) {
+            console.log("Denda karena kartu hilang : Rp.5000. diskon. (Diskon member tidak berlaku). Total : Rp. 50000");
+        } else {
+            let tarif = durasiBulat <= 1 ? tarifAwal : tarifAwal + (durasiBulat - 1) * tarifPerJam;
+
+            if (tarif > tarifMax) {
+                tarif = tarifMax;
+            }
+
+            let total = member ? Math.floor(tarif * 0.85) : tarif;
+            let keterangan = member ? `Tarif : Rp. ${tarif}. Diskon member 15%. Total : Rp. ${tarif - total}` : `Total : Rp. ${total}`;
+
+            console.log(keterangan);
+        }
+
+        //LATIHAN 3
+        const harga = 5000;
+        const jumlah = parseInt(prompt("Masukkan jumlah kopi yang ingin dibeli:"));
+        let total = harga * jumlah;
+
+        if (jumlah >= 5) {
+            total = total - (total * 0.10);
+            console.log(`Total bayar : Rp. ${total} dapat diskon 10% !`);
+        } else {
+            console.log(`Total bayar : Rp. ${total} tidak dapat diskon !`);
+        }
+        
+    </script>
+</body>
+</html>
